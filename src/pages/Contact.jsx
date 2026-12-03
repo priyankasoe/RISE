@@ -96,7 +96,11 @@ const Contact = () => {
               <div>
                 <dt>Email</dt>
                 <dd>
-                  <a className="text-link icon-link" href={`mailto:${EVENT.email}`}><Icon name="envelope" />{EVENT.email}</a>
+                  {EVENT.contactEmails.map((email) => (
+                    <a key={email} className="text-link icon-link contact-details__email" href={`mailto:${email}`}>
+                      <Icon name="envelope" />{email}
+                    </a>
+                  ))}
                   <button ref={copyRef} type="button" className="btn btn-small" onClick={copyEmail}>Copy</button>
                   <span ref={statusRef} className="visually-hidden" aria-live="polite" />
                 </dd>

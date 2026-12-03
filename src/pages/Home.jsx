@@ -23,7 +23,6 @@ const PROGRAM = [
   {
     title: 'Talks and panels',
     text: 'Research groups and companies present their work, and speakers from research and industry take questions from the audience.',
-    link: { to: '/speakers', label: 'Speakers' },
   },
   {
     title: 'Workshops',
@@ -134,20 +133,62 @@ const Home = () => {
                 <dd><time dateTime={EVENT.isoDate}>{EVENT.date}</time></dd>
               </div>
               <div>
-                <dt>Venue</dt>
-                <dd>{EVENT.venue}</dd>
+                <dt>Time</dt>
+                <dd>{EVENT.startTime}–{EVENT.endTime}</dd>
               </div>
               <div>
-                <dt>Campus</dt>
-                <dd>{EVENT.university}<span className="facts__sub">{EVENT.city}</span></dd>
+                <dt>Location</dt>
+                <dd>{EVENT.venue}<span className="facts__sub">{EVENT.floor} · {EVENT.university}</span></dd>
               </div>
             </dl>
 
             <div className="actions">
-              <a href="#program" className="btn btn-primary"><span className="btn__label">What's planned</span></a>
+              {EVENT.rsvpUrl ? (
+                <a href={EVENT.rsvpUrl} className="btn btn-primary" target="_blank" rel="noreferrer">
+                  <span className="btn__label">RSVP for the event</span>
+                </a>
+              ) : (
+                <span className="btn btn-primary" aria-disabled="true">
+                  <span className="btn__label">RSVP link coming soon</span>
+                </span>
+              )}
+              <Link to="/schedule" className="btn btn-outline"><span className="btn__label">View schedule</span></Link>
               <Link to="/sponsors" className="btn btn-outline"><span className="btn__label">Exhibit or sponsor</span></Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="section section--rule" aria-label="RSVP and event logos">
+        <div className="container home-details">
+          <div>
+            <SectionHead title="Event partners" />
+            <ul className="logo-grid logo-grid--home">
+              {EVENT.logoSlots.map((logo) => (
+                <li key={logo.name}>
+                  <img src={logo.src} alt={logo.name} />
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <aside className="rsvp-panel">
+            <div>
+              <p className="meta">Save your place</p>
+              <h2>RSVP for RISE</h2>
+              <p>
+                {EVENT.rsvpUrl
+                  ? 'Register using the link or scan the event QR code.'
+                  : 'The registration link and scannable QR code will appear here once provided.'}
+              </p>
+              {EVENT.rsvpUrl ? (
+                <a className="arrow-link" href={EVENT.rsvpUrl} target="_blank" rel="noreferrer">RSVP for the event</a>
+              ) : (
+                <span className="tag">RSVP link to be added</span>
+              )}
+            </div>
+            <img className="rsvp-panel__qr" src={EVENT.rsvpQr} alt="RISE event RSVP QR code" />
+          </aside>
         </div>
       </section>
 
@@ -193,7 +234,7 @@ const Home = () => {
               <li key={p.title}>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
-                <Link to={p.link.to} className="arrow-link">{p.link.label}</Link>
+                {p.link && <Link to={p.link.to} className="arrow-link">{p.link.label}</Link>}
               </li>
             ))}
           </ul>

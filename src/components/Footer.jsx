@@ -39,7 +39,9 @@ const Footer = () => {
             {EVENT.city}
           </p>
           <ul className="site-footer__links">
-            <li><a className="icon-link" href={`mailto:${EVENT.email}`}><Icon name="envelope" />{EVENT.email}</a></li>
+            {EVENT.contactEmails.map((email) => (
+              <li key={email}><a className="icon-link" href={`mailto:${email}`}><Icon name="envelope" />{email}</a></li>
+            ))}
             <li><a className="icon-link" href={EVENT.instagram.url} target="_blank" rel="noreferrer"><Icon name="instagram" />Instagram {EVENT.instagram.handle}</a></li>
           </ul>
           <p className="site-footer__org">Organized by the {EVENT.organizer}.</p>

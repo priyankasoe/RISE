@@ -466,6 +466,19 @@ img { display: block; max-width: 100%; height: auto; }
 .facts dd { margin: 0; font-size: 1.125rem; font-weight: 600; }
 .facts__sub { display: block; font-size: 0.95rem; font-weight: 400; color: var(--muted); }
 
+.home-details { display: grid; gap: 3rem; align-items: start; }
+@media (min-width: 900px) {
+  .home-details { grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr); gap: 5rem; }
+}
+.btn[aria-disabled='true'] { opacity: 0.62; cursor: not-allowed; }
+.logo-grid--home { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.logo-grid--home li { min-height: 7rem; padding: 1rem; }
+.logo-grid--home img { max-height: 4rem; }
+.rsvp-panel { display: grid; grid-template-columns: minmax(0, 1fr) 8rem; gap: 1.25rem; align-items: center; }
+.rsvp-panel h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); }
+.rsvp-panel__qr { width: 8rem; border: 1px solid var(--rule-strong); background: #fff; }
+.contact-details__email { display: flex; width: fit-content; margin-bottom: 0.5rem; }
+
 /* ---------- Section heads ---------- */
 
 .section-head {
@@ -590,13 +603,18 @@ img { display: block; max-width: 100%; height: auto; }
 .timetable { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
 .timetable li {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 0.15rem 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
   padding: 1rem 0;
 }
-.timetable__time { grid-row: span 2; font: 500 0.9375rem/1.6 var(--font-mono); color: var(--accent); }
+.timetable__time { font: 500 0.875rem/1.6 var(--font-mono); color: var(--accent); }
+.timetable__content { display: grid; gap: 0.2rem; }
 .timetable__title { font-weight: 500; font-size: 1.0625rem; }
-.timetable__place { grid-column: 2; font: 400 0.75rem/1.5 var(--font-mono); letter-spacing: 0.04em; color: var(--muted); }
+.timetable__details { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.timetable__place { font: 400 0.75rem/1.5 var(--font-mono); letter-spacing: 0.04em; color: var(--muted); }
+@media (min-width: 640px) {
+  .timetable li { grid-template-columns: 11rem minmax(0, 1fr); gap: 0.15rem 1.25rem; }
+}
 
 /* ---------- Lists: tracks, steps, challenge strip, people ---------- */
 

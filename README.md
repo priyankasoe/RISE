@@ -24,30 +24,37 @@ vite.config.js            the meta-tag plugin and the React vendor chunk
 public/favicon.svg
 src/
   data/event.js           date, venue, address, email, Instagram, nav links
+  data/schedule.js        confirmed sessions shown as a responsive timetable
+  data/team.js            team profiles and approved resume-submission URL
   data/photos.js          past-event photo list for the "RISE so far" gallery
   data/trackArt.js        drawings for the Workshops challenge tracks
   assets/icons/           envelope and Instagram icons (Font Awesome Free)
   components/             Layout, Navbar, Footer, PageHeader and shared hooks
-  pages/                  one file per route; Lab.jsx is a developer-only demo
+  pages/                  one file per route; Team.jsx is the organizer directory
   index.css               all site styles; colors, fonts and spacing are variables at the top
 ```
 
 ## Updating event details
 
-Everything about the event lives in `src/data/event.js`: name, year, date, venue, address, email, Instagram and the nav links. Pages, page titles, the footer and the meta tags in `index.html` all read from it, so changing a value there updates the whole site. After changing it, run `npm run build` and check `dist/index.html`.
+Event details live in `src/data/event.js`: date, time, venue and floor, contact addresses, RSVP destination, logo file paths, and navigation. Pages, page titles, and the footer read from it. Add only confirmed RSVP and QR destinations before publishing.
 
 ## Updating page content
 
-Page text is in `src/pages/`. Some pages have lists at the top of the file that stay empty until details are confirmed. Fill them in and the page switches over on its own:
+Page text is in `src/pages/`. Keep these data lists empty until details are confirmed:
 
-| File | Constant | When filled in |
-|------|----------|----------------|
-| `Schedule.jsx` | `SCHEDULE` | Shows a timed schedule instead of the "What's planned" list |
-| `Speakers.jsx` | `SPEAKERS` | Shows the speaker list instead of the "being confirmed" message |
-| `Sponsors.jsx` | `SPONSORS` | Shows a grid of sponsor logos |
-| `Sponsors.jsx` | `TIERS_CONFIRMED` | Set to `true` to publish the sponsorship level table |
+| File | Constant | Use |
+|------|----------|-----|
+| `src/data/schedule.js` | `SCHEDULE` | Renders confirmed sessions as a timed HTML schedule |
+| `src/pages/Sponsors.jsx` | `SPONSORS` | Shows sponsor logos |
+| `src/pages/Sponsors.jsx` | `TIERS_CONFIRMED` | Set to `true` to publish the sponsorship level table |
+| `src/data/team.js` | `TEAM_MEMBERS` | Adds team profiles with approved names, roles, and optional emails |
+| `src/data/team.js` | `ASSOCIATED_PEOPLE` | Lists associated people and optional public profiles |
 
-Please don't add placeholder names, logos or times. If something isn't confirmed, leave it out.
+Do not publish unconfirmed team names, session times, or sponsor information.
+
+The home page displays the three provided logos from `public/images/`. The RSVP buttons and QR code use `EVENT.rsvpUrl` and `EVENT.rsvpQr`; keep both pointed at the same approved registration.
+
+Add confirmed team members and the optional resume-submission Drive link in `src/data/team.js`. Add approved schedule items to `src/data/schedule.js`; they render as live HTML text, not a flattened image. Do not publish unconfirmed personal details.
 
 ## Photos and icons
 
